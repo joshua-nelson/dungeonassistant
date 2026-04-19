@@ -1,19 +1,19 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { useSessionStore } from "@/store/session";
 import { formatTime } from "@/lib/utils";
-import { useEffect } from "react";
+import { useSessionClock } from "@/lib/useSessionClock";
 
-export function Topbar() {
-  const { sessionSeconds, sessionStatus, campaignName, tickTimer } =
-    useSessionStore();
-
-  useEffect(() => {
-    const id = setInterval(tickTimer, 1000);
-    return () => clearInterval(id);
-  }, [tickTimer]);
-
+export function Topbar({
+  campaignName,
+  sessionStatus,
+  startedAt,
+}: {
+  campaignName: string;
+  sessionStatus: "active" | "ended";
+  startedAt: string;
+}) {
+  const sessionSeconds = useSessionClock(startedAt, sessionStatus === "active");
   const isLive = sessionStatus === "active";
 
   return (

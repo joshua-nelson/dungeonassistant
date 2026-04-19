@@ -17,8 +17,13 @@ const suggestOptions: { value: SuggestMode; label: string }[] = [
 ];
 
 export function TweaksPanel() {
-  const { tweaksOpen, toggleTweaks, setTweaksOpen, phase, setPhase, suggestMode, setSuggestMode } =
-    useSessionStore();
+  const tweaksOpen = useSessionStore((state) => state.tweaksOpen);
+  const toggleTweaks = useSessionStore((state) => state.toggleTweaks);
+  const setTweaksOpen = useSessionStore((state) => state.setTweaksOpen);
+  const phase = useSessionStore((state) => state.phase);
+  const setPhase = useSessionStore((state) => state.setPhase);
+  const suggestMode = useSessionStore((state) => state.suggestMode);
+  const setSuggestMode = useSessionStore((state) => state.setSuggestMode);
 
   return (
     <>

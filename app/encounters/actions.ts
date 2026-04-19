@@ -1,34 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
 import type { EncounterData, Participant } from "@/types";
-
-async function getAuthedSession(sessionId: string) {
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-
-  const { data: session } = await supabase
-    .from("sessions")
-    .select("id, campaign_id")
-    .eq("id", sessionId)
-    .single();
-  if (!session) throw new Error("Session not found");
-
-  const { data: campaign } = await supabase
-    .from("campaigns")
-    .select("dm_user_id")
-    .eq("id", session.campaign_id)
-    .single();
-  if (!campaign || campaign.dm_user_id !== user.id) throw new Error("Not authorized");
-
-  return { supabase, user, session };
-}
+import { getOwnedSessionContext } from "@/lib/server/dm";
 
 export async function startEncounter(
   sessionId: string,
@@ -43,7 +16,10 @@ export async function startEncounter(
     cr?: string;
   }>
 ): Promise<EncounterData> {
-  const { supabase } = await getAuthedSession(sessionId);
+  const { supabase } = await getOwnedSessionContext<{ id: string; campaign_id: string }>(
+    sessionId,
+    "id, campaign_id"
+  );
 
   // Sort by initiative descending, stable (preserve order on ties)
   const sorted = [...setupParticipants].sort((a, b) => b.initiative - a.initiative);
@@ -91,7 +67,10 @@ export async function persistEncounter(
   sessionId: string,
   state: Pick<EncounterData, "round" | "active_turn_idx" | "participants">
 ): Promise<void> {
-  const { supabase } = await getAuthedSession(sessionId);
+  const { supabase } = await getOwnedSessionContext<{ id: string; campaign_id: string }>(
+    sessionId,
+    "id, campaign_id"
+  );
 
   const { error } = await supabase
     .from("encounters")
@@ -109,7 +88,10 @@ export async function endEncounter(
   encounterId: string,
   sessionId: string
 ): Promise<void> {
-  const { supabase } = await getAuthedSession(sessionId);
+  const { supabase } = await getOwnedSessionContext<{ id: string; campaign_id: string }>(
+    sessionId,
+    "id, campaign_id"
+  );
 
   const { error } = await supabase
     .from("encounters")

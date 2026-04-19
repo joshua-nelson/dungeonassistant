@@ -1,0 +1,15 @@
+export const CONDITIONS = [
+  { code: "BLD", label: "Blinded" },
+  { code: "CHR", label: "Charmed" },
+  { code: "DEF", label: "Deafened" },
+  { code: "FRT", label: "Frightened" },
+  { code: "GRP", label: "Grappled" },
+  { code: "INC", label: "Incapacitated" },
+  { code: "INV", label: "Invisible" },
+  { code: "PAR", label: "Paralyzed" },
+  { code: "PSN", label: "Poisoned" },
+  { code: "PRN", label: "Prone" },
+  { code: "RST", label: "Restrained" },
+  { code: "STN", label: "Stunned" },
+  { code: "UNC", label: "Unconscious" },
+] as const;

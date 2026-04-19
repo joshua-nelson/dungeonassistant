@@ -43,9 +43,13 @@ const dotColors: Record<NonNullable<Suggestion["chipStyle"]>, string> = {
 };
 
 export function SuggestionCard({ suggestion, index = 0 }: SuggestionCardProps) {
-  const { suggestMode, dismissedSuggestions, dismissSuggestion } = useSessionStore();
+  const suggestMode = useSessionStore((state) => state.suggestMode);
+  const isDismissed = useSessionStore((state) =>
+    state.dismissedSuggestions.has(suggestion.id)
+  );
+  const dismissSuggestion = useSessionStore((state) => state.dismissSuggestion);
 
-  if (dismissedSuggestions.has(suggestion.id)) return null;
+  if (isDismissed) return null;
 
   const style = chipStyles[suggestion.chipStyle ?? "accent"];
   const dotColor = dotColors[suggestion.chipStyle ?? "accent"];
