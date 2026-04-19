@@ -25,18 +25,16 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
-  const pattern = `%${query}%`;
   const { data, error } = await supabase
-    .from("rules_chunks")
-    .select("section, subsection, text")
-    .or(`section.ilike.${pattern},subsection.ilike.${pattern},text.ilike.${pattern}`)
-    .limit(5);
+    .rpc("search_rules_chunks", { query_text: query, result_limit: 5 });
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  const rows = (data ?? []) as Pick<Tables<"rules_chunks">, "section" | "subsection" | "text">[];
+  const rows = (data ?? []) as Array<
+    Pick<Tables<"rules_chunks">, "section" | "subsection" | "text">
+  >;
 
   const results: RulesResult[] = rows.map((row) => ({
     title: row.subsection ?? row.section,

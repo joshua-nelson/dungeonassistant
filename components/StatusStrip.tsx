@@ -2,12 +2,20 @@
 
 import Link from "next/link";
 import { Dice6, UserRound, Pause } from "lucide-react";
-import { useSessionStore } from "@/store/session";
 import { formatTime } from "@/lib/utils";
-import type { LiveCharacter } from "@/components/SessionScreen";
+import { useSessionClock } from "@/lib/useSessionClock";
+import type { LiveCharacter } from "@/types";
 
-export function StatusStrip({ characters }: { characters: LiveCharacter[] }) {
-  const { sessionSeconds } = useSessionStore();
+export function StatusStrip({
+  characters,
+  startedAt,
+  sessionStatus,
+}: {
+  characters: LiveCharacter[];
+  startedAt: string;
+  sessionStatus: "active" | "ended";
+}) {
+  const sessionSeconds = useSessionClock(startedAt, sessionStatus === "active");
 
   return (
     <footer

@@ -1,37 +1,16 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/utils/supabase/server";
-
-async function getAuthedClient() {
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-  return { supabase, user, cookieStore };
-}
-
-async function getActiveCampaign() {
-  const { supabase, user, cookieStore } = await getAuthedClient();
-  const campaignId = cookieStore.get("active_campaign_id")?.value;
-  if (!campaignId) redirect("/campaigns");
-
-  const { data: campaign } = await supabase
-    .from("campaigns")
-    .select("id, dm_user_id, current_session_id, name")
-    .eq("id", campaignId)
-    .single();
-
-  if (!campaign || campaign.dm_user_id !== user.id) redirect("/campaigns");
-  return { supabase, user, campaign, campaignId };
-}
+import {
+  getActiveCampaignContext,
+  getOwnedSessionContext,
+} from "@/lib/server/dm";
 
 export async function startSession(): Promise<void> {
-  const { supabase, campaign, campaignId } = await getActiveCampaign();
+  const { supabase, campaign, campaignId } = await getActiveCampaignContext({
+    redirectTo: "/campaigns",
+  });
 
   if (campaign.current_session_id) {
     // Session already running — go to it
@@ -69,7 +48,9 @@ export async function startSession(): Promise<void> {
 }
 
 export async function endSession(sessionId: string): Promise<void> {
-  const { supabase, campaign, campaignId } = await getActiveCampaign();
+  const { supabase, campaign, campaignId } = await getActiveCampaignContext({
+    redirectTo: "/campaigns",
+  });
 
   if (campaign.current_session_id !== sessionId) {
     throw new Error("Not the active session");
@@ -95,26 +76,10 @@ export async function updateSessionNotes(
   sessionId: string,
   notes: string
 ): Promise<void> {
-  const { supabase, user } = await getAuthedClient();
-
-  // Verify ownership: session → campaign → dm_user_id
-  const { data: session } = await supabase
-    .from("sessions")
-    .select("campaign_id")
-    .eq("id", sessionId)
-    .single();
-
-  if (!session) throw new Error("Session not found");
-
-  const { data: campaign } = await supabase
-    .from("campaigns")
-    .select("dm_user_id")
-    .eq("id", session.campaign_id)
-    .single();
-
-  if (!campaign || campaign.dm_user_id !== user.id) {
-    throw new Error("Not authorized");
-  }
+  const { supabase } = await getOwnedSessionContext<{ campaign_id: string }>(
+    sessionId,
+    "campaign_id"
+  );
 
   const { error } = await supabase
     .from("sessions")
@@ -129,25 +94,10 @@ export async function updateSessionTitle(
   sessionId: string,
   title: string
 ): Promise<void> {
-  const { supabase, user } = await getAuthedClient();
-
-  const { data: session } = await supabase
-    .from("sessions")
-    .select("campaign_id")
-    .eq("id", sessionId)
-    .single();
-
-  if (!session) throw new Error("Session not found");
-
-  const { data: campaign } = await supabase
-    .from("campaigns")
-    .select("dm_user_id")
-    .eq("id", session.campaign_id)
-    .single();
-
-  if (!campaign || campaign.dm_user_id !== user.id) {
-    throw new Error("Not authorized");
-  }
+  const { supabase } = await getOwnedSessionContext<{ campaign_id: string }>(
+    sessionId,
+    "campaign_id"
+  );
 
   await supabase
     .from("sessions")
@@ -162,25 +112,10 @@ export async function updateSessionPhase(
   sessionId: string,
   phase: "exploration" | "roleplay" | "combat"
 ): Promise<void> {
-  const { supabase, user } = await getAuthedClient();
-
-  const { data: session } = await supabase
-    .from("sessions")
-    .select("campaign_id")
-    .eq("id", sessionId)
-    .single();
-
-  if (!session) throw new Error("Session not found");
-
-  const { data: campaign } = await supabase
-    .from("campaigns")
-    .select("dm_user_id")
-    .eq("id", session.campaign_id)
-    .single();
-
-  if (!campaign || campaign.dm_user_id !== user.id) {
-    throw new Error("Not authorized");
-  }
+  const { supabase } = await getOwnedSessionContext<{ campaign_id: string }>(
+    sessionId,
+    "campaign_id"
+  );
 
   const { error } = await supabase
     .from("sessions")

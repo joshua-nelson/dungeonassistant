@@ -9,7 +9,7 @@ import { useSessionStore } from "@/store/session";
 import type { RulesResult, SceneContextNote } from "@/types";
 
 export function ContextColumn({ sceneContext }: { sceneContext: SceneContextNote[] }) {
-  const { phase } = useSessionStore();
+  const phase = useSessionStore((state) => state.phase);
 
   return (
     <aside

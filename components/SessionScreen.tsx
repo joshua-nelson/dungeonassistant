@@ -1,41 +1,26 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import { useSessionStore } from "@/store/session";
 import { Topbar } from "@/components/Topbar";
 import { NavRail } from "@/components/NavRail";
 import { PhaseSwitch } from "@/components/PhaseSwitch";
-import { InitiativePanel } from "@/components/InitiativePanel";
 import { Transcript } from "@/components/Transcript";
 import { ContextColumn } from "@/components/ContextColumn";
 import { StatusStrip } from "@/components/StatusStrip";
 import { TweaksPanel } from "@/components/TweaksPanel";
-import type { Phase, EncounterData, SceneContextNote, TranscriptSegment } from "@/types";
+import type {
+  EncounterData,
+  LiveCharacter,
+  LiveSessionRecord,
+  SceneContextNote,
+  TranscriptSegment,
+} from "@/types";
 
-export interface LiveCharacter {
-  id: string;
-  name: string;
-  class: string;
-  level: number;
-  hp_current: number;
-  hp_max: number;
-  ac: number;
-  initiative_bonus: number;
-  portrait_hue: number;
-  conditions: string[];
-  is_npc: boolean;
-}
-
-export interface SessionData {
-  id: string;
-  session_number: number;
-  title: string | null;
-  status: "active" | "ended";
-  started_at: string;
-  phase: Phase;
-  token_budget_used: number;
-  notes: string | null;
-}
+const InitiativePanel = dynamic(() =>
+  import("@/components/InitiativePanel").then((module) => module.InitiativePanel)
+);
 
 export function SessionScreen({
   campaignId,
@@ -49,17 +34,16 @@ export function SessionScreen({
   campaignId: string;
   campaignName: string;
   characters: LiveCharacter[];
-  session: SessionData;
+  session: LiveSessionRecord;
   encounter: EncounterData | null;
   transcriptSegments: TranscriptSegment[];
   sceneContext: SceneContextNote[];
 }) {
-  const { phase, initSession, setEncounter } = useSessionStore();
+  const phase = useSessionStore((state) => state.phase);
+  const initSession = useSessionStore((state) => state.initSession);
+  const setEncounter = useSessionStore((state) => state.setEncounter);
 
   useEffect(() => {
-    const elapsedSeconds = Math.floor(
-      (Date.now() - new Date(session.started_at).getTime()) / 1000
-    );
     initSession({
       campaignId,
       campaignName,
@@ -68,7 +52,6 @@ export function SessionScreen({
       sessionTitle: session.title,
       sessionStatus: session.status,
       sessionPhase: session.phase,
-      elapsedSeconds,
       tokenBudgetUsed: session.token_budget_used,
     });
     setEncounter(encounter);
@@ -93,10 +76,13 @@ export function SessionScreen({
         gridTemplateAreas: '"topbar topbar" "nav main" "status status"',
       }}
     >
-      <Topbar />
+      <Topbar
+        campaignName={campaignName}
+        sessionStatus={session.status}
+        startedAt={session.started_at}
+      />
       <NavRail sessionId={session.id} />
 
-      {/* Main */}
       <main
         className="bg-surface-0 overflow-hidden"
         style={{
@@ -105,7 +91,6 @@ export function SessionScreen({
           gridTemplateRows: "auto 1fr",
         }}
       >
-        {/* Scene header */}
         <div className="flex items-center justify-between px-6 py-[14px] pb-[10px] border-b border-line-soft gap-4">
           <div className="flex items-baseline gap-3 min-w-0">
             <h1 className="m-0 font-serif text-[22px] font-normal text-ink-0 tracking-tight truncate">
@@ -115,7 +100,6 @@ export function SessionScreen({
           <PhaseSwitch />
         </div>
 
-        {/* Body grid — columns change per phase */}
         <div
           className="min-h-0 overflow-hidden"
           style={{
@@ -131,7 +115,11 @@ export function SessionScreen({
         </div>
       </main>
 
-      <StatusStrip characters={characters} />
+      <StatusStrip
+        characters={characters}
+        startedAt={session.started_at}
+        sessionStatus={session.status}
+      />
       <TweaksPanel />
     </div>
   );

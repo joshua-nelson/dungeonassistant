@@ -26,14 +26,12 @@ const campaignItems = [
 ];
 
 export function NavRail({ sessionId }: { sessionId: string }) {
-  const {
-    campaignName,
-    sessionNumber,
-    sessionStatus,
-    proactivityLevel,
-    tokenBudgetUsed,
-    setProactivityLevel,
-  } = useSessionStore();
+  const campaignName = useSessionStore((state) => state.campaignName);
+  const sessionNumber = useSessionStore((state) => state.sessionNumber);
+  const sessionStatus = useSessionStore((state) => state.sessionStatus);
+  const proactivityLevel = useSessionStore((state) => state.proactivityLevel);
+  const tokenBudgetUsed = useSessionStore((state) => state.tokenBudgetUsed);
+  const setProactivityLevel = useSessionStore((state) => state.setProactivityLevel);
 
   const [ending, startTransition] = useTransition();
 

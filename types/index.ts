@@ -39,6 +39,31 @@ export interface Session {
   summary_json: Record<string, unknown> | null;
 }
 
+export interface LiveCharacter {
+  id: string;
+  name: string;
+  class: string;
+  level: number;
+  hp_current: number;
+  hp_max: number;
+  ac: number;
+  initiative_bonus: number;
+  portrait_hue: number;
+  conditions: string[];
+  is_npc: boolean;
+}
+
+export interface LiveSessionRecord {
+  id: string;
+  session_number: number;
+  title: string | null;
+  status: "active" | "ended";
+  started_at: string;
+  phase: Phase;
+  token_budget_used: number;
+  notes: string | null;
+}
+
 export interface Campaign {
   id: string;
   name: string;

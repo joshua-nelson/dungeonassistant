@@ -12,7 +12,9 @@ const phases: { value: Phase; label: string }[] = [
 ];
 
 export function PhaseSwitch() {
-  const { phase, sessionId, setPhase } = useSessionStore();
+  const phase = useSessionStore((state) => state.phase);
+  const sessionId = useSessionStore((state) => state.sessionId);
+  const setPhase = useSessionStore((state) => state.setPhase);
   const [saving, startTransition] = useTransition();
 
   function handlePhaseChange(nextPhase: Phase) {

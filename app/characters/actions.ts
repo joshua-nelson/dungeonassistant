@@ -1,15 +1,12 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/utils/supabase/server";
+import { getActiveCampaignContext } from "@/lib/server/dm";
 
 async function getSupabaseAndCampaign() {
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-  const campaignId = cookieStore.get("active_campaign_id")?.value;
-  if (!campaignId) redirect("/campaigns");
+  const { supabase, campaignId } = await getActiveCampaignContext({
+    redirectTo: "/campaigns",
+  });
   return { supabase, campaignId };
 }
 

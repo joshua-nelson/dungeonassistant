@@ -1,25 +1,18 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
 import { CharacterManager } from "@/components/CharacterManager";
+import { getActiveCampaignContext } from "@/lib/server/dm";
 
 export default async function CharactersPage() {
-  const cookieStore = await cookies();
-  const campaignId = cookieStore.get("active_campaign_id")?.value;
-  if (!campaignId) redirect("/campaigns");
+  const { supabase, campaign, campaignId } = await getActiveCampaignContext({
+    redirectTo: "/campaigns",
+  });
 
-  const supabase = createClient(cookieStore);
-
-  const [{ data: characters }, { data: campaign }] = await Promise.all([
-    supabase
-      .from("characters")
-      .select("*")
-      .eq("campaign_id", campaignId)
-      .order("is_npc", { ascending: true })
-      .order("name", { ascending: true }),
-    supabase.from("campaigns").select("name").eq("id", campaignId).single(),
-  ]);
+  const { data: characters } = await supabase
+    .from("characters")
+    .select("*")
+    .eq("campaign_id", campaignId)
+    .order("is_npc", { ascending: true })
+    .order("name", { ascending: true });
 
   return (
     <div className="min-h-screen" style={{ background: "var(--bg-0)" }}>
@@ -33,7 +26,7 @@ export default async function CharactersPage() {
               Party &amp; NPCs
             </h1>
             <p className="text-sm" style={{ color: "var(--ink-3)" }}>
-              {campaign?.name}
+              {campaign.name}
             </p>
           </div>
         </div>
