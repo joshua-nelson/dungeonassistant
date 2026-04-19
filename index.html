@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DM Copilot — Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app" id="app" data-phase="exploration" data-suggest="default">
+
+  <!-- ================= TOPBAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <span class="brand-title">DM Copilot</span>
+      <span class="brand-sub">/ The Hollow at Barovia</span>
+    </div>
+    <div class="cmdbar">
+      <div class="cmd" role="button" tabindex="0" aria-label="Open command bar">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <span class="hint">Ask anything — rules, prior sessions, NPCs, locations…</span>
+        <kbd class="kbd">⌘K</kbd>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill">
+        <span class="dot"></span>
+        Recording · <span class="timer-display mono">42:18</span>
+      </span>
+      <span class="pill ok">
+        <span class="dot"></span>
+        4 players connected
+      </span>
+      <div class="avatar" title="DM" role="img" aria-label="DM avatar"></div>
+    </div>
+  </header>
+
+  <!-- ================= NAV RAIL ================= -->
+  <nav class="nav-rail" aria-label="Session navigation">
+    <div class="campaign-card">
+      <div class="campaign-sigil" aria-hidden="true">C</div>
+      <div class="campaign-meta">
+        <div class="campaign-name">Curse of Strahd</div>
+        <div class="campaign-sess">Session 14 · Live</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Session</div>
+      <div class="nav-group">
+        <a class="nav-item active" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9"/>
+            <path d="M3 12h6l2-3 2 6 2-3h6"/>
+          </svg>
+          <span class="nav-label">Live</span>
+          <span class="nav-badge" aria-label="Live">●</span>
+        </a>
+        <a class="nav-item" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span class="nav-label">Notes</span>
+          <span class="nav-badge">12</span>
+        </a>
+        <a class="nav-item" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 11l3 3 7-7"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/>
+          </svg>
+          <span class="nav-label">Events</span>
+          <span class="nav-badge">7</span>
+        </a>
+        <a class="nav-item" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          <span class="nav-label">Handouts</span>
+          <span class="nav-badge">3</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-section-title">Campaign</div>
+      <div class="nav-group">
+        <a class="nav-item" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="nav-label">NPCs</span>
+          <span class="nav-badge">38</span>
+        </a>
+        <a class="nav-item" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4"/>
+          </svg>
+          <span class="nav-label">Locations</span>
+          <span class="nav-badge">21</span>
+        </a>
+        <a class="nav-item" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/>
+            <path d="M2 12h20"/>
+          </svg>
+          <span class="nav-label">Factions</span>
+          <span class="nav-badge">6</span>
+        </a>
+        <a class="nav-item" role="link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/>
+          </svg>
+          <span class="nav-label">Rules (SRD)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="proactivity">
+      <div class="proactivity-head">
+        <span class="proactivity-label">Proactivity</span>
+        <span class="proactivity-level">2 · Active</span>
+      </div>
+      <div class="slider-track" role="slider" aria-valuenow="2" aria-valuemin="0" aria-valuemax="3" aria-label="Proactivity level">
+        <div class="slider-fill"></div>
+        <div class="slider-dots" aria-hidden="true">
+          <div class="slider-dot on"></div>
+          <div class="slider-dot on"></div>
+          <div class="slider-dot on"></div>
+          <div class="slider-dot"></div>
+        </div>
+      </div>
+      <div class="slider-ticks" aria-hidden="true">
+        <span>silent</span><span>subtle</span><span>active</span><span>assert</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- Scene header + phase switch -->
+    <div class="main-head">
+      <div class="scene-title">
+        <h1>The Blood on the Vine Tavern</h1>
+        <span class="loc">Village of Barovia · Night · Foggy</span>
+      </div>
+      <div class="phase-switch" id="phase-switch" role="tablist" aria-label="Phase layout">
+        <button class="phase-btn active" data-phase="exploration" role="tab" aria-selected="true">
+          <span class="phase-dot" aria-hidden="true"></span>Exploration
+        </button>
+        <button class="phase-btn" data-phase="roleplay" role="tab" aria-selected="false">
+          <span class="phase-dot" aria-hidden="true"></span>Roleplay
+        </button>
+        <button class="phase-btn" data-phase="combat" role="tab" aria-selected="false">
+          <span class="phase-dot" aria-hidden="true"></span>Combat
+        </button>
+      </div>
+    </div>
+
+    <div class="main-body">
+
+      <!-- ========== Initiative (combat only) ========== -->
+      <aside class="initiative" aria-label="Initiative order">
+        <div class="init-head">
+          <div class="init-title">Initiative</div>
+          <div class="init-round mono">Round 3 · Turn 4 of 7</div>
+        </div>
+        <ol class="init-list" aria-label="Turn order">
+          <li class="init-row">
+            <div class="init-num">21</div>
+            <div>
+              <div class="init-name">Elara <span class="init-badge">PC</span></div>
+              <div class="init-hp mono">HP 24 / 38</div>
+            </div>
+            <div class="init-meta mono">held</div>
+          </li>
+          <li class="init-row">
+            <div class="init-num">19</div>
+            <div>
+              <div class="init-name">Vampire Spawn A <span class="init-badge monster">CR 5</span></div>
+              <div class="init-hp mono">HP 62 / 82</div>
+            </div>
+            <div class="init-meta mono">—</div>
+          </li>
+          <li class="init-row">
+            <div class="init-num">17</div>
+            <div>
+              <div class="init-name">Bram <span class="init-badge">PC</span></div>
+              <div class="init-hp mono">HP 31 / 44</div>
+            </div>
+            <div class="init-meta mono">rage 1r</div>
+          </li>
+          <li class="init-row active" aria-current="true">
+            <div class="init-num">14</div>
+            <div>
+              <div class="init-name">Vampire Spawn B <span class="init-badge monster">CR 5</span></div>
+              <div class="init-hp mono">HP 38 / 82</div>
+            </div>
+            <div class="init-meta mono">bloodied</div>
+          </li>
+          <li class="init-row">
+            <div class="init-num">12</div>
+            <div>
+              <div class="init-name">Sable <span class="init-badge">PC</span></div>
+              <div class="init-hp mono">HP 7 / 29</div>
+            </div>
+            <div class="init-meta mono">conc.</div>
+          </li>
+          <li class="init-row downed">
+            <div class="init-num">9</div>
+            <div>
+              <div class="init-name">Kesh <span class="init-badge">PC</span></div>
+              <div class="init-hp mono">HP 0 / 35</div>
+            </div>
+            <div class="init-meta mono">down · 2 fails</div>
+          </li>
+          <li class="init-row">
+            <div class="init-num">6</div>
+            <div>
+              <div class="init-name">Dire Wolf <span class="init-badge monster">CR 1</span></div>
+              <div class="init-hp mono">HP 37 / 37</div>
+            </div>
+            <div class="init-meta mono">—</div>
+          </li>
+        </ol>
+      </aside>
+
+      <!-- ========== Live transcript ========== -->
+      <section class="transcript" id="transcript" aria-label="Live session transcript" aria-live="polite">
+
+        <div class="transcript-meta-bar">
+          <span class="rec-dot" aria-label="Recording" role="img"></span>
+          <span class="mono">SESSION 14 · 19:04 → 19:46</span>
+          <span style="margin-left:auto" class="mono">BAROVIA · SCENE 03</span>
+        </div>
+
+        <!-- DM: scene setup -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-dm" aria-hidden="true"></span>DM</span>
+            <span class="ts mono">19:38:04</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">
+              The tavern door groans open. Inside, the smell of wet dog, sour wine, and something older — damp stone.
+              A few Vistani glance up from their cards and look right back down.
+              <em>Ismark the Lesser sits alone by the fire, a mug half-lifted, like he forgot how to finish the motion.</em>
+            </div>
+            <div class="utterance-actions" aria-label="Actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+              <button class="chip">↳ Branch</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elara -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-elara" aria-hidden="true"></span>Elara</span>
+            <span class="ts mono">19:38:22</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">I go straight to Ismark. Leave the others at the door. I sit across from him, hands visible. "You sent the letter."</div>
+            <div class="utterance-actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bram -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-bram" aria-hidden="true"></span>Bram</span>
+            <span class="ts mono">19:38:41</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">I watch the Vistani. Passive perception nineteen. Am I clocking anything off?</div>
+            <div class="utterance-actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion: callback -->
+        <div class="suggest" data-suggest-default>
+          <div class="suggest-tag">
+            <span class="chip-a">◈ callback</span>
+          </div>
+          <div class="suggest-card" role="note" aria-label="Memory callback: Elara has met Ismark before">
+            <div class="head">
+              <div class="title"><span class="dot-a" aria-hidden="true"></span>Elara has met Ismark before</div>
+              <button class="dismiss" aria-label="Dismiss suggestion">✕</button>
+            </div>
+            <div class="body">
+              Session 9 · <em>The Road from Vallaki</em>. Elara traded her mother's brooch for a wax-sealed letter
+              from a stranger who said only, "go to Barovia, find the burgomaster's son." She never opened the letter.
+              <b>Ismark matches the description.</b>
+            </div>
+            <div class="meta">
+              <span class="mono">retrieved · 0.92 relevance</span>
+              <span class="sep" aria-hidden="true"></span>
+              <span>3 prior mentions</span>
+            </div>
+            <div class="actions">
+              <button class="btn">Open session</button>
+              <button class="btn ghost">Pin to scene</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DM: Ismark speaks -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-dm" aria-hidden="true"></span>DM</span>
+            <span class="ts mono">19:39:08</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">
+              Ismark looks up slowly, like he heard your voice through water. "The letter. Yes. I didn't think anyone would actually come."
+              He glances at the door, at the Vistani, at the shuttered window. Then quieter:
+              <em>"My sister. She's upstairs. I need to bury my father tomorrow and I cannot do it alone."</em>
+            </div>
+            <div class="flag-row">
+              <span class="flag foreshadow">◆ foreshadowing · Ireena</span>
+              <span class="flag decision">▸ decision point</span>
+            </div>
+            <div class="utterance-actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+              <button class="chip">↳ Branch</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion: continuity contradiction -->
+        <div class="suggest" data-suggest-default>
+          <div class="suggest-tag">
+            <span class="chip-a" style="color: var(--warn); background: oklch(0.80 0.13 85 / 0.12); border-color: oklch(0.80 0.13 85 / 0.35);">⚠ continuity</span>
+          </div>
+          <div class="suggest-card" role="note" aria-label="Continuity check: Ismark's father">
+            <div class="head">
+              <div class="title">
+                <span class="dot-a" style="background: var(--warn)" aria-hidden="true"></span>
+                Possible contradiction — Ismark's father
+              </div>
+              <button class="dismiss" aria-label="Dismiss suggestion">✕</button>
+            </div>
+            <div class="body">
+              In <b>Session 11</b>, a gravedigger told the party the burgomaster died <b>two weeks ago</b>.
+              Ismark just implied the burial is tomorrow. Either the body has been held (as is Barovian custom)
+              or one of these statements is off.
+            </div>
+            <div class="actions">
+              <button class="btn">Reconcile note</button>
+              <button class="btn ghost">It's fine</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sable -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-sable" aria-hidden="true"></span>Sable</span>
+            <span class="ts mono">19:40:12</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">I'll go check on the sister. If there's someone upstairs, I'd rather know now. Stealth to the stairs — nineteen.</div>
+            <div class="utterance-actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kesh -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-kesh" aria-hidden="true"></span>Kesh</span>
+            <span class="ts mono">19:40:38</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">I order the strongest thing they have, sit at the bar, and ask about the mists. Persuasion with advantage from last session's favor — total fifteen.</div>
+            <div class="utterance-actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestion: NPC hint -->
+        <div class="suggest" data-suggest-default>
+          <div class="suggest-tag">
+            <span class="chip-a" style="color: var(--info); background: oklch(0.72 0.10 240 / 0.12); border-color: oklch(0.72 0.10 240 / 0.35);">◈ hint</span>
+          </div>
+          <div class="suggest-card" role="note" aria-label="Hint: Arrigal unopened thread">
+            <div class="head">
+              <div class="title">
+                <span class="dot-a" style="background: var(--info)" aria-hidden="true"></span>
+                Arrigal, the bartender — unopened thread
+              </div>
+              <button class="dismiss" aria-label="Dismiss suggestion">✕</button>
+            </div>
+            <div class="body">
+              Arrigal owes the party a favor (S11). He knows the mists <b>thin at dawn</b> and that Strahd rides at night.
+              He'll only share the second part if alone.
+            </div>
+            <div class="actions">
+              <button class="btn">Hand the mic →</button>
+              <button class="btn ghost">Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DM: bartender -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-dm" aria-hidden="true"></span>DM</span>
+            <span class="ts mono">19:41:02</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">The bartender — wiry, wolf-eyed, you remember him — slides you something that looks like wine but isn't. He leans in. "The mists? You came through them. You tell me."</div>
+            <div class="utterance-actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+              <button class="chip">↳ Branch</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Elara: breaks seal -->
+        <div class="utterance">
+          <div class="utterance-speaker">
+            <span class="speaker-tag"><span class="sw sw-elara" aria-hidden="true"></span>Elara</span>
+            <span class="ts mono">19:41:29</span>
+          </div>
+          <div class="utterance-body">
+            <div class="utterance-text">Back at Ismark. I put the unopened letter on the table between us, and I break the seal in front of him.</div>
+            <div class="utterance-actions">
+              <button class="chip">⚑ Flag</button>
+              <button class="chip">✎ Note</button>
+              <button class="chip">↳ Branch</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========== Context column ========== -->
+      <aside class="context-col" aria-label="Scene context">
+
+        <!-- NPC Agent panel (roleplay phase only) -->
+        <div class="panel npc-agent">
+          <div class="panel-head">
+            <div class="panel-title">NPC Agent <span class="count mono">MIC LIVE</span></div>
+            <button class="chip">Swap</button>
+          </div>
+          <div class="npc-header">
+            <div class="npc-portrait" aria-hidden="true">I</div>
+            <div class="npc-meta">
+              <div class="npc-name">Ismark Kolyanovich</div>
+              <div class="npc-role">BURGOMASTER'S SON · GRIEVING · LVL 3</div>
+              <div class="npc-live">
+                <span class="dot" aria-hidden="true"></span>Listening · whisper ready
+              </div>
+            </div>
+          </div>
+          <div class="whisper">
+            <div class="whisper-label">▸ Whisper to Ismark</div>
+            <textarea class="whisper-input" placeholder="steer him — 'he's suspicious Elara is another Strahd pawn; hesitant but desperate'" aria-label="Whisper direction to NPC"></textarea>
+          </div>
+          <div class="approval">
+            <div class="approval-head">Proposed reply · tap ✓ to speak</div>
+            <div class="approval-body">
+              "Another letter. You read it before you came? No. Of course not — who would, if they knew where it pointed.
+              I'll tell you what I told the last one: my sister's fever isn't a fever. And if you help me bury my father tomorrow,
+              I'll owe you something I can't pay."
+            </div>
+            <div class="approval-actions">
+              <button class="btn primary">✓ Approve &amp; voice</button>
+              <button class="btn">Edit</button>
+              <button class="btn ghost">Redraft</button>
+            </div>
+          </div>
+          <div class="npc-knows">
+            <div class="npc-knows-title">Ismark knows</div>
+            <div class="npc-facts">
+              <span class="fact">His father's death was not natural</span>
+              <span class="fact">Ireena has bite marks, hidden</span>
+              <span class="fact secret">🔒 Ireena is not his blood sister</span>
+              <span class="fact">Vistani are watching him</span>
+              <span class="fact">Church: Father Donavich</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene context / memory panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Scene context <span class="count mono">4</span></div>
+            <button class="chip">All</button>
+          </div>
+          <div class="panel-body">
+            <div class="note pinned">
+              <div class="note-meta">PINNED · S09</div>
+              The sealed letter — Elara never opened it. She thinks it's a job offer. It is not.
+            </div>
+            <div class="note">
+              <div class="note-meta">S11 · NPC</div>
+              <b>Arrigal</b> — bartender. Owes party a favor (pulled a knife out of Bram). Secretly a Vistani spy for Strahd, but not hostile yet.
+            </div>
+            <div class="note">
+              <div class="note-meta">S07 · LORE</div>
+              The mists surrounding Barovia close at nightfall. They open briefly at dawn and after a death in the village.
+            </div>
+            <div class="note">
+              <div class="note-meta">S13 · THREAD</div>
+              Kesh's debt to the Red Sash. Untouched for 2 sessions — surfacing recommended.
+            </div>
+          </div>
+        </div>
+
+        <!-- Handouts panel -->
+        <div class="panel handouts-panel">
+          <div class="panel-head">
+            <div class="panel-title">Handouts <span class="count mono">3 ready</span></div>
+            <button class="chip">+ New</button>
+          </div>
+          <div class="panel-body">
+            <div class="handout">
+              <div class="handout-thumb" aria-hidden="true">MAP</div>
+              <div class="handout-info">
+                <div class="handout-name">Village of Barovia — map</div>
+                <div class="handout-meta">revealed · 2 players</div>
+              </div>
+              <button class="handout-action chip" aria-label="Push map to players">Push</button>
+            </div>
+            <div class="handout">
+              <div class="handout-thumb" aria-hidden="true">LTR</div>
+              <div class="handout-info">
+                <div class="handout-name">The Burgomaster's letter</div>
+                <div class="handout-meta">ready · not revealed</div>
+              </div>
+              <button class="handout-action chip" aria-label="Push letter to players">Push</button>
+            </div>
+            <div class="handout">
+              <div class="handout-thumb" aria-hidden="true">POR</div>
+              <div class="handout-info">
+                <div class="handout-name">Ireena Kolyana — portrait</div>
+                <div class="handout-meta">flux · generated 19:12</div>
+              </div>
+              <button class="handout-action chip" aria-label="Push portrait to players">Push</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rules lookup panel -->
+        <div class="panel rules-panel">
+          <div class="panel-head">
+            <div class="panel-title">Rules · SRD 5.1</div>
+            <span class="count mono">2 results</span>
+          </div>
+          <div class="panel-body">
+            <div class="rules-search">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input type="search" value="persuasion with advantage" aria-label="Search rules" />
+              <kbd class="kbd">↵</kbd>
+            </div>
+            <div class="rules-result">
+              <div class="t">
+                Advantage and Disadvantage
+                <span class="mono" style="color: var(--ink-3); font-size: 10.5px;">SRD §7</span>
+              </div>
+              <div class="b">Roll a second d20. If you have advantage, use the higher; disadvantage, the lower. They do not stack — multiple sources don't compound.</div>
+            </div>
+            <div class="rules-result">
+              <div class="t">
+                Persuasion
+                <span class="mono" style="color: var(--ink-3); font-size: 10.5px;">SRD §1.4</span>
+              </div>
+              <div class="b">Cha-based. Influence someone with tact, social graces, or good nature. Usually opposed by insight when lies are involved.</div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= STATUS STRIP ================= -->
+  <footer class="status-strip">
+    <div class="status-brand mono" aria-label="Session 14, running time">
+      ● S14 · <span class="timer-display">42:18</span>
+    </div>
+    <div class="status-players" role="list" aria-label="Party status">
+
+      <div class="player" role="listitem">
+        <div class="player-portrait" style="background-image: repeating-linear-gradient(135deg, oklch(0.30 0.02 200) 0 3px, oklch(0.24 0.02 200) 3px 6px);" aria-hidden="true">E</div>
+        <div class="player-info">
+          <div class="player-row-1">
+            <span class="player-name">Elara · Paladin 6</span>
+            <span class="player-meta">AC 18</span>
+          </div>
+          <div class="hp-bar" role="progressbar" aria-valuenow="24" aria-valuemax="38" aria-label="Elara HP">
+            <div class="hp-fill" style="right: 37%"></div>
+          </div>
+          <div class="player-row-2">
+            <span class="hp-txt">24 / 38</span>
+            <div class="conds">
+              <span class="cond" title="Disadvantage">dv</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player" role="listitem">
+        <div class="player-portrait" style="background-image: repeating-linear-gradient(135deg, oklch(0.30 0.02 130) 0 3px, oklch(0.24 0.02 130) 3px 6px);" aria-hidden="true">B</div>
+        <div class="player-info">
+          <div class="player-row-1">
+            <span class="player-name">Bram · Barbarian 5</span>
+            <span class="player-meta">AC 15</span>
+          </div>
+          <div class="hp-bar" role="progressbar" aria-valuenow="31" aria-valuemax="44" aria-label="Bram HP">
+            <div class="hp-fill" style="right: 30%"></div>
+          </div>
+          <div class="player-row-2">
+            <span class="hp-txt">31 / 44</span>
+            <div class="conds">
+              <span class="cond warn" title="Raging">rg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player" role="listitem">
+        <div class="player-portrait" style="background-image: repeating-linear-gradient(135deg, oklch(0.30 0.02 320) 0 3px, oklch(0.24 0.02 320) 3px 6px);" aria-hidden="true">S</div>
+        <div class="player-info">
+          <div class="player-row-1">
+            <span class="player-name">Sable · Warlock 6</span>
+            <span class="player-meta">AC 13</span>
+          </div>
+          <div class="hp-bar" role="progressbar" aria-valuenow="7" aria-valuemax="29" aria-label="Sable HP">
+            <div class="hp-fill bad" style="right: 76%"></div>
+          </div>
+          <div class="player-row-2">
+            <span class="hp-txt">7 / 29</span>
+            <div class="conds">
+              <span class="cond bad" title="Concentrating">cn</span>
+              <span class="cond" title="Hexed">hx</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player" role="listitem">
+        <div class="player-portrait" style="background-image: repeating-linear-gradient(135deg, oklch(0.30 0.02 60) 0 3px, oklch(0.24 0.02 60) 3px 6px);" aria-hidden="true">K</div>
+        <div class="player-info">
+          <div class="player-row-1">
+            <span class="player-name">Kesh · Rogue 5</span>
+            <span class="player-meta">AC 15</span>
+          </div>
+          <div class="hp-bar" role="progressbar" aria-valuenow="0" aria-valuemax="35" aria-label="Kesh HP — Down">
+            <div class="hp-fill bad" style="right: 100%"></div>
+          </div>
+          <div class="player-row-2">
+            <span class="hp-txt">0 / 35</span>
+            <div class="conds">
+              <span class="cond bad" title="Down">dn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="status-actions">
+      <button class="qbtn" title="Roll dice" aria-label="Roll dice">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <circle cx="8" cy="8" r="1" fill="currentColor"/>
+          <circle cx="16" cy="16" r="1" fill="currentColor"/>
+          <circle cx="16" cy="8" r="1" fill="currentColor"/>
+          <circle cx="8" cy="16" r="1" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="qbtn" title="New NPC" aria-label="Add NPC">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+        </svg>
+      </button>
+      <button class="qbtn" title="Pause session" aria-label="Pause recording">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ================= TWEAKS FAB + PANEL ================= -->
+  <button class="tweaks-fab" id="tweaks-fab" title="Open tweaks panel" aria-label="Open tweaks panel" aria-expanded="false" aria-controls="tweaks">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+
+  <aside class="tweaks" id="tweaks" aria-label="Display tweaks">
+    <div class="tweaks-head">
+      <span class="tweaks-title">Tweaks</span>
+      <button class="chip" id="tweaks-close" aria-label="Close tweaks panel">✕</button>
+    </div>
+
+    <div class="tweaks-group">
+      <div class="tweaks-label">Phase Layout</div>
+      <div class="tweaks-seg" id="tweak-phase" role="group" aria-label="Phase layout">
+        <button class="on" data-phase="exploration">Explore</button>
+        <button data-phase="roleplay">Roleplay</button>
+        <button data-phase="combat">Combat</button>
+      </div>
+    </div>
+
+    <div class="tweaks-group">
+      <div class="tweaks-label">Suggestion Style</div>
+      <div class="tweaks-seg" id="tweak-suggest" role="group" aria-label="Suggestion style">
+        <button data-sug="subtle">Subtle</button>
+        <button class="on" data-sug="default">Default</button>
+        <button data-sug="assertive">Assertive</button>
+      </div>
+    </div>
+
+    <p class="tweaks-hint">
+      Switch the panel layout or see how memory callbacks surface at each proactivity intensity.
+      Try Roleplay + Assertive together to see the full "hand the mic" flow.
+    </p>
+  </aside>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

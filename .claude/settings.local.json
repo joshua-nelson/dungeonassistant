@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp /home/node/.claude/projects/-workspaces-DungeonAssistant/b8e8a45b-3dd3-48d4-88db-bafbe5240374/tool-results/webfetch-1776477059014-9qyysy.bin /tmp/design.gz)",
+      "Bash(gunzip /tmp/design.gz)",
+      "Read(//tmp/**)",
+      "Bash(mkdir design_extracted)",
+      "Bash(tar -xf design -C design_extracted)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx skills *)",
+      "Bash(curl -s http://localhost:3000/login)",
+      "Bash(curl -v http://localhost:3000/login)",
+      "Bash(journalctl --no-pager -n 20)",
+      "Bash(curl -s http://localhost:3001/login)",
+      "Bash(npx tsc *)",
+      "Bash(python3 -c ' *)",
+      "Bash(node -e \"const pkg = require\\('./package.json'\\); const deps = {...pkg.dependencies, ...pkg.devDependencies}; console.log\\('@dnd-kit/core:', deps['@dnd-kit/core']\\); console.log\\('@dnd-kit/sortable:', deps['@dnd-kit/sortable']\\); console.log\\('@dnd-kit/utilities:', deps['@dnd-kit/utilities']\\);\")"
+    ]
+  }
+}
